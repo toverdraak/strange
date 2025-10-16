@@ -56,7 +56,7 @@ public class SingleQubitGateTests extends BaseGateTests {
     }
 
     @Test
-    public void namedQubit() {
+    public void namedXQubit() {
         Qubit q0 = new Qubit();
         Program p = new Program(q0);
         X x = new X(q0);
@@ -68,16 +68,19 @@ public class SingleQubitGateTests extends BaseGateTests {
     }
 
     @Test
-    public void namedQubit2() {
+    public void namedXQubit2() {
         Qubit q0 = new Qubit();
         Qubit q1 = new Qubit();
         Program p = new Program(q0, q1);
-        X x = new X(q0);
-        p.addSteps(new Step(x), new Step(new X(q1)));
+        p.addSteps(new Step(new X(q1)));
 
         Result res = runProgram(p);
         Complex[] probs = res.getProbability();
         System.err.println("probs = "+Arrays.toString(probs));
+        assertEquals(1, probs[2].abssqr());
+        System.err.println(q1.measure());
+        Qubit[] qubits = res.getQubits();
+        System.err.println(qubits[1].measure());
     }
     @Test
     public void simpleIGate() {
@@ -109,7 +112,7 @@ public class SingleQubitGateTests extends BaseGateTests {
         Program p = new Program(2, new Step(new X(1)));
         Result res = runProgram(p);
         Qubit[] qubits = res.getQubits();
-        assertEquals(1, qubits[1].measure());
+        assertEquals(0, qubits[0].measure());
         assertEquals(1, qubits[1].measure());
     }    
 

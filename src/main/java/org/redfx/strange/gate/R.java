@@ -33,6 +33,7 @@
 package org.redfx.strange.gate;
 
 import org.redfx.strange.Complex;
+import org.redfx.strange.Qubit;
 
 /**
  * <p>R class.</p>
@@ -58,6 +59,12 @@ public class R extends SingleQubitGate {
         matrix =  new Complex[][]{{Complex.ONE,Complex.ZERO}, {Complex.ZERO,new Complex(Math.cos(exp), Math.sin(exp))}};
     }
     
+    public R (double exp, Qubit q) {
+        super(q);
+        this.expv = exp;
+        matrix =  new Complex[][]{{Complex.ONE,Complex.ZERO}, {Complex.ZERO,new Complex(Math.cos(exp), Math.sin(exp))}};
+    }
+    
     /**
      * <p>Constructor for R.</p>
      *
@@ -67,6 +74,10 @@ public class R extends SingleQubitGate {
      */
     public R(int base, int pow, int idx) {
         this(Math.PI*2/Math.pow(base, pow), idx);
+        this.pow = pow;
+    }
+    public R(int base, int pow, Qubit q) {
+        this(Math.PI*2/Math.pow(base, pow), q);
         this.pow = pow;
     }
 

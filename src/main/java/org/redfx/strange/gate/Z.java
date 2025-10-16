@@ -33,6 +33,7 @@
 package org.redfx.strange.gate;
 
 import org.redfx.strange.Complex;
+import org.redfx.strange.Qubit;
 
 /**
  * <p>Z class.</p>
@@ -52,6 +53,10 @@ public class Z extends SingleQubitGate {
     public Z (int idx) {
         super(idx);
     }
+    public Z (Qubit q) {
+        super(q);
+    }
+
 
     /** {@inheritDoc} */
     @Override

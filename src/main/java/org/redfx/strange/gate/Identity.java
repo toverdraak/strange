@@ -33,6 +33,7 @@
 package org.redfx.strange.gate;
 
 import org.redfx.strange.Complex;
+import org.redfx.strange.Qubit;
 
 /**
  * <p>Identity class.</p>
@@ -56,6 +57,9 @@ public class Identity extends SingleQubitGate {
      */
     public Identity (int idx) {
         super(idx);
+    }
+    public Identity(Qubit q) {
+        super(q);
     }
 
     /** {@inheritDoc} */

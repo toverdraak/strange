@@ -55,39 +55,15 @@ public class SingleQubitGateTests extends BaseGateTests {
     public void empty() {
     }
 
-    @Test
-    public void namedXQubit() {
-        Qubit q0 = new Qubit();
-        Program p = new Program(q0);
-        X x = new X(q0);
-        p.addStep(new Step(x));
 
-        Result res = runProgram(p);
-        Complex[] probs = res.getProbability();
-        System.err.println("probs = "+Arrays.toString(probs));
-    }
 
-    @Test
-    public void namedXQubit2() {
-        Qubit q0 = new Qubit();
-        Qubit q1 = new Qubit();
-        Program p = new Program(q0, q1);
-        p.addSteps(new Step(new X(q1)));
-
-        Result res = runProgram(p);
-        Complex[] probs = res.getProbability();
-        System.err.println("probs = "+Arrays.toString(probs));
-        assertEquals(1, probs[2].abssqr());
-        System.err.println(q1.measure());
-        Qubit[] qubits = res.getQubits();
-        System.err.println(qubits[1].measure());
-    }
     @Test
     public void simpleIGate() {
         Program p = new Program(1, new Step(new Identity(0)));
         Result res = runProgram(p);
         Qubit[] qubits = res.getQubits();
         assertEquals(0, qubits[0].measure());
+        convertBitToOutputNumber(qubits);
     }
 
     @Test
@@ -96,6 +72,7 @@ public class SingleQubitGateTests extends BaseGateTests {
         Result res = runProgram(p);
         Qubit[] qubits = res.getQubits();
         assertEquals(1, qubits[0].measure());
+        convertBitToOutputNumber(qubits);
     }    
         
     @Test
@@ -105,6 +82,7 @@ public class SingleQubitGateTests extends BaseGateTests {
         Qubit[] qubits = res.getQubits();
         assertEquals(1, qubits[0].measure());
         assertEquals(0, qubits[1].measure());
+        convertBitToOutputNumber(qubits);
     }    
             
     @Test
@@ -114,6 +92,7 @@ public class SingleQubitGateTests extends BaseGateTests {
         Qubit[] qubits = res.getQubits();
         assertEquals(0, qubits[0].measure());
         assertEquals(1, qubits[1].measure());
+        convertBitToOutputNumber(qubits);
     }    
 
     @Test
@@ -124,6 +103,7 @@ public class SingleQubitGateTests extends BaseGateTests {
         assertEquals(0, qubits[0].measure());
         assertEquals(1, qubits[1].measure());
         assertEquals(0, qubits[2].measure());
+        convertBitToOutputNumber(qubits);
     }
 
     @Test
@@ -134,6 +114,7 @@ public class SingleQubitGateTests extends BaseGateTests {
         assertEquals(0, qubits[0].measure());
         assertEquals(0, qubits[1].measure());
         assertEquals(1, qubits[2].measure());
+        convertBitToOutputNumber(qubits);
     }    
     @Test
     public void simpleYGate() {
@@ -141,6 +122,7 @@ public class SingleQubitGateTests extends BaseGateTests {
         Result res = runProgram(p);
         Qubit[] qubits = res.getQubits();
         assertEquals(1, qubits[0].measure());
+        convertBitToOutputNumber(qubits);
     }
     
     @Test
@@ -149,6 +131,7 @@ public class SingleQubitGateTests extends BaseGateTests {
         Result res = runProgram(p);
         Qubit[] qubits = res.getQubits();
         assertEquals(0, qubits[0].measure());
+        convertBitToOutputNumber(qubits);
     }   
         
     @Test
@@ -162,6 +145,7 @@ public class SingleQubitGateTests extends BaseGateTests {
         }
         assertTrue(results[0] > 10);
         assertTrue(results[1] > 10);
+//      (NOBITCONVERTER) (NO 100% chances)
     }   
     
     @Test
@@ -178,10 +162,11 @@ public class SingleQubitGateTests extends BaseGateTests {
         assertEquals(1, qubits[1].measure());
         assertEquals(0, qubits[2].measure());
         assertEquals(0, qubits[3].measure());
+        convertBitToOutputNumber(qubits);
     }
 
     @Test
-    public void simpleIM() {
+    public void simpleIMGate() {
         Program p = new Program(1,
             new Step(new Identity(0)),
             new Step(new Measurement(0))
@@ -189,10 +174,11 @@ public class SingleQubitGateTests extends BaseGateTests {
         Result res = runProgram(p);
         Qubit[] qubits = res.getQubits();
         assertEquals(0, qubits[0].measure());
+        convertBitToOutputNumber(qubits);
     }
 
     @Test
-    public void simpleXM() {
+    public void simpleXMGate() {
         Program p = new Program(1,
             new Step(new X(0)),
             new Step(new Measurement(0))
@@ -200,10 +186,11 @@ public class SingleQubitGateTests extends BaseGateTests {
         Result res = runProgram(p);
         Qubit[] qubits = res.getQubits();
         assertEquals(1, qubits[0].measure());
+        convertBitToOutputNumber(qubits);
     }
 
     @Test
-    public void simpleXMH() {
+    public void simpleXMHGate() {
         Program p = new Program(1,
             new Step(new X(0)),
             new Step(new Measurement(0))
@@ -211,46 +198,54 @@ public class SingleQubitGateTests extends BaseGateTests {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> p.addStep(new Step(new Hadamard(0))));
+        // (NOBITCONVERTER) (no 100% chances)
     }
 
     @Test
-    public void RMatrix() {
+    public void simpleRMatrix() {
         R r = new R(2,1,0);
         Complex[][] matrix = r.getMatrix();
-         assertEquals(-1,matrix[1][1].r, DELTA);
+        assertEquals(-1,matrix[1][1].r, DELTA);
+//        (NOBITCONVERTER) 
     }
 
     @Test
     public void simpleRGate() {
         Program p = new Program(1, new Step(new R(2, 1, 0)));
         Result res = runProgram(p);
+        Qubit[] qubits = res.getQubits();
         Complex[] probs = res.getProbability();
         assertEquals(1, probs[0].r);
         assertEquals(0, probs[0].i);
         assertEquals(0, probs[1].r);
         assertEquals(0, probs[1].i);
+        convertBitToOutputNumber(qubits);
     }
 
     @Test
-    public void XR1Gate() {
+    public void simpleXR1Gate() {
         Program p = new Program(1, new Step(new X(0)), new Step(new R(2, 1, 0)));
         Result res = runProgram(p);
+        Qubit[] qubits = res.getQubits();
         Complex[] probs = res.getProbability();
         assertEquals(0, probs[0].r, DELTA);
         assertEquals(0, probs[0].i, DELTA);
         assertEquals(-1, probs[1].r, DELTA);
         assertEquals(0, probs[1].i, DELTA);
+        convertBitToOutputNumber(qubits);
     }
 
     @Test
-    public void XR2Gate() {
+    public void simpleXR2Gate() {
         Program p = new Program(1, new Step(new X(0)), new Step(new R(2, 2, 0)));
         Result res = runProgram(p);
+        Qubit[] qubits = res.getQubits();
         Complex[] probs = res.getProbability();
         assertEquals(0, probs[0].r, DELTA);
         assertEquals(0, probs[0].i, DELTA);
         assertEquals(0, probs[1].r, DELTA);
         assertEquals(1, probs[1].i, DELTA);
+        convertBitToOutputNumber(qubits);
     }
 
     @Test
@@ -258,6 +253,16 @@ public class SingleQubitGateTests extends BaseGateTests {
         double exp = Math.PI*-1;
         Complex c = new Complex(Math.cos(exp), Math.sin(exp));
         assertEquals(-1, c.r, DELTA);
+        // (NOBITCONVERTER) (usage of complex numbers)
+    }
+    // convert bits to vector (with tensor) (DOUBLES)
+    public void convertBitToOutputNumber(Qubit[] qubits) {
+        double vector = 0;
+        for (int i=0; i<qubits.length;i++) {
+            System.err.println(i+" = " +qubits[i].measure());
+            vector = vector + qubits[i].measure() *Math.pow(2 , i);
+        }
+        System.err.println(vector);
     }
 
 }

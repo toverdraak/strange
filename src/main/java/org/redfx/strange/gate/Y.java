@@ -33,6 +33,7 @@
 package org.redfx.strange.gate;
 
 import org.redfx.strange.Complex;
+import org.redfx.strange.Qubit;
 
 /**
  * <p>Y class.</p>
@@ -52,7 +53,10 @@ public class Y extends SingleQubitGate {
     public Y (int idx) {
         super(idx);
     }
-
+    public Y(Qubit q) {
+        super(q);
+    }
+    
     /** {@inheritDoc} */
     @Override
     public Complex[][] getMatrix() {

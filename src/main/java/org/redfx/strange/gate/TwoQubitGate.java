@@ -54,6 +54,9 @@ public abstract class TwoQubitGate implements Gate {
     private int second;
     private int highest = -1;
     private boolean inverse;
+
+    private Qubit mainQubit;
+    private Qubit secondQubit;
     
     /**
      * <p>Constructor for TwoQubitGate.</p>
@@ -77,6 +80,22 @@ public abstract class TwoQubitGate implements Gate {
         this.highest = Math.max(q, p);
     }
 
+    @Override
+    public Qubit getQubit() {
+        return mainQubit;
+    }
+
+    @Override
+    public Qubit getSecondQubit() {
+        return secondQubit;
+    }
+
+    public TwoQubitGate (Qubit mainQubit, Qubit secondQubit) {
+        this.mainQubit = mainQubit;
+        this.secondQubit = secondQubit;
+    }
+
+    
     /** {@inheritDoc} */
     @Override
     public void setMainQubitIndex(int idx) {

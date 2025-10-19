@@ -33,6 +33,7 @@
 package org.redfx.strange.gate;
 
 import org.redfx.strange.Complex;
+import org.redfx.strange.Qubit;
 
 /**
  * <p>Swap class.</p>
@@ -62,6 +63,9 @@ public class Swap extends TwoQubitGate {
      * @param b a int
      */
     public Swap (int a, int b) {
+        super(a,b);
+    }
+    public Swap (Qubit a, Qubit b) {
         super(a,b);
     }
 

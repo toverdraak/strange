@@ -54,6 +54,7 @@ public interface Gate {
      * @return a {@link org.redfx.strange.Gate} object
      */
     static Gate cnot(int a, int b) { return new Cnot(a, b); }
+    static Gate cnot(Qubit q, Qubit p) { return new Cnot(q, p); }
     /**
      * <p>cz.</p>
      *
@@ -121,6 +122,7 @@ public interface Gate {
      * @return a {@link org.redfx.strange.Gate} object
      */
     static Gate swap(int a, int b) { return new Swap(a, b); }
+    static Gate swap(Qubit q, Qubit p) { return new Swap(q, p); }
     /**
      * <p>toffoli.</p>
      *

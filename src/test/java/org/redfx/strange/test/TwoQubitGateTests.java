@@ -110,6 +110,8 @@ public class TwoQubitGateTests extends BaseGateTests {
         assertEquals(2, qubits.length);
         assertEquals(0, qubits[0].measure());
         assertEquals(0, qubits[1].measure());
+        // (WRONG RESULT??)
+        convertBitToOutputNumber(qubits);
     }
 
     @Test
@@ -568,5 +570,14 @@ public class TwoQubitGateTests extends BaseGateTests {
         assertThrows(
             IllegalArgumentException.class,
             () -> p.addStep(new Step(new Cnot(1,0))));
+    }
+    // convert bits to vector (with tensor) (DOUBLES)
+    public void convertBitToOutputNumber(Qubit[] qubits) {
+        double vector = 0;
+        for (int i=0; i<qubits.length;i++) {
+            System.err.println(i+" = " +qubits[i].measure());
+            vector = vector + qubits[i].measure() *Math.pow(2 , i);
+        }
+        System.err.println(vector);
     }
 }

@@ -36,6 +36,7 @@ import org.redfx.strange.Gate;
 
 import java.util.Arrays;
 import java.util.List;
+import org.redfx.strange.Qubit;
 
 /**
  *
@@ -47,6 +48,8 @@ import java.util.List;
  */
 public abstract class TwoQubitGate implements Gate {
     
+    private Qubit firstq;
+    private Qubit secondq;
     private int first;
     private int second;
     private int highest = -1;
@@ -68,6 +71,11 @@ public abstract class TwoQubitGate implements Gate {
         this.second = second;
         this.highest = Math.max(first, second);
     }
+    public TwoQubitGate (Qubit q, Qubit p) {
+        this.firstq = q;
+        this.secondq = p;
+        this.highest = Math.max(q, p);
+    }
 
     /** {@inheritDoc} */
     @Override
@@ -85,6 +93,11 @@ public abstract class TwoQubitGate implements Gate {
     @Override
     public void setAdditionalQubit(int idx, int cnt) {
         this.second = idx;
+    }
+    /** {@inheritDoc} */
+    @Override
+    public void setAdditionalQubit(Qubit q, int cnt) {
+        this.secondq = q;
     }
 
 

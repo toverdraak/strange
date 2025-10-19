@@ -131,6 +131,8 @@ public class Program {
      * @param step the {@link Step} to be added to the program
      */
     public void addStep(Step step) {
+        System.err.println("ik kom langs hier");
+        //Thread.dumpStack();
         if (!ensureMeasuresafe( Objects.requireNonNull(step)) ) {
             throw new IllegalArgumentException ("Adding a superposition step to a measured qubit");
         }

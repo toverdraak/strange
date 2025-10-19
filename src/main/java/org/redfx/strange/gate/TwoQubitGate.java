@@ -47,9 +47,7 @@ import org.redfx.strange.Qubit;
  * @version $Id: $Id
  */
 public abstract class TwoQubitGate implements Gate {
-    
-    private Qubit firstq;
-    private Qubit secondq;
+
     private int first;
     private int second;
     private int highest = -1;
@@ -73,11 +71,6 @@ public abstract class TwoQubitGate implements Gate {
         this.first = first;
         this.second = second;
         this.highest = Math.max(first, second);
-    }
-    public TwoQubitGate (Qubit q, Qubit p) {
-        this.firstq = q;
-        this.secondq = p;
-        this.highest = Math.max(q, p);
     }
 
     @Override
@@ -113,12 +106,6 @@ public abstract class TwoQubitGate implements Gate {
     public void setAdditionalQubit(int idx, int cnt) {
         this.second = idx;
     }
-    /** {@inheritDoc} */
-    @Override
-    public void setAdditionalQubit(Qubit q, int cnt) {
-        this.secondq = q;
-    }
-
 
     /**
      * <p>getSecondQubitIndex.</p>

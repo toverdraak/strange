@@ -45,11 +45,11 @@ import org.redfx.strange.Qubit;
  */
 public class Cnot extends TwoQubitGate implements ControlledGate {
     
-    private final Gate rootGate;
-    private final int rootGateIndex;
-    private final Qubit rootGateQubit;
-    private final int controlIndex;
-    private final Qubit controlQubit;
+    private Gate rootGate;
+    private int rootGateIndex;
+//    private final Qubit rootGateQubit;
+    private int controlIndex;
+//    private final Qubit controlQubit;
     
     Complex[][] matrix =  new Complex[][]{
         {Complex.ONE,Complex.ZERO,Complex.ZERO,Complex.ZERO},
@@ -73,9 +73,9 @@ public class Cnot extends TwoQubitGate implements ControlledGate {
     
     public Cnot (Qubit controlQubitQ, Qubit mainQubitP) {
         super(controlQubitQ, mainQubitP);
-        this.rootGateQubit = mainQubitP;
-        this.controlQubit = controlQubitQ;
-        this.rootGate = new X(mainQubitP);
+//        this.rootGateQubit = mainQubitP;
+//        this.controlQubit = controlQubitQ;
+//        this.rootGate = new X(mainQubitP);
     }
 
     @Override public int getSize() {return 1;}
